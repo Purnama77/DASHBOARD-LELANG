@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#093f36">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L2eY5hTJ9uWsEqRlTyFJjGtMZsJrbwiwSqIDYkzWh9o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kyiRgDBo6jWquCIH70FvqM0CvomJ8FSzKov4PWeBaWo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
 
 <style>
@@ -434,8 +434,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #adminRings .ringCard{min-width:0}
 @media(max-width:1000px){#adminRings .strip{grid-template-columns:1fr}}
 </style>
+<style>
+.portalTools,.portalReturn{display:flex;align-items:center;gap:12px}
+.portalTools{flex-wrap:wrap}
+#publicBoard .portalReturn,#top .portalReturn,#gate .portalReturn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;min-height:40px;border:1px solid #ffffff66;border-radius:11px;color:white;background:#ffffff0d;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;text-decoration:none}
+#top .portalReturn{font-size:13px;padding-inline:10px}
+#publicBoard .portalReturn:hover,#top .portalReturn:hover{background:#ffffff22}
+#gate .portalReturn{color:#075344;background:#eef8f4;border-color:#c7e2d9;width:100%;margin-top:10px}
+#gate .portalReturn:hover{background:#def1e9}
+.portalReturn:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
+@media(max-width:640px){.portalTools{width:100%;justify-content:space-between;gap:6px}#publicBoard .portalReturn,#top .portalReturn{padding-inline:8px;font-size:13px}#top .acct{flex-wrap:wrap;row-gap:6px}}
+@media(max-width:370px){#publicBoard .portalTools .seg button{padding-inline:8px}}
+</style>
 <section id="publicBoard">
-<div class="pbar"><div class="pg lineup"><div class="wordmark"><span class="sig" id="pubMark"></span><span>Monitoring Lelang<small>PNM Cabang Garut</small></span></div><div class="seg"><button aria-pressed="true" id="viewPublic">Umum</button><button id="viewAdmin">Admin</button></div></div></div>
+<div class="pbar"><div class="pg lineup"><div class="wordmark"><span class="sig" id="pubMark"></span><span>Monitoring Lelang<small>PNM Cabang Garut</small></span></div><div class="portalTools"><a class="portalReturn" href="https://script.google.com/macros/s/AKfycbx8RrhRuQdYw6srA_wKyRO0FtRT2hzQ9D8jVHWC-2zW8p2Wo8jyIR9oMg7dJTgKfYyieA/exec"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Menu Utama</a><div class="seg"><button aria-pressed="true" id="viewPublic">Umum</button><button id="viewAdmin">Admin</button></div></div></div></div>
 <div class="pg">
 <div class="lineup pintro"><div><h1 id="pubTitle">Progres lelang cabang</h1><div id="pubTime" role="status" class="sub">Memuat rekap unit…</div></div><div class="lineup"><select id="pubUnit" aria-label="Pilih unit"><option value="">Semua unit</option></select><button id="pubReload">Segarkan</button></div></div>
 <div id="pubBody"></div></div></section>
@@ -443,7 +455,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <small>PNM &nbsp; / &nbsp; CABANG GARUT</small><h1>Admin Lelang</h1>
 <p>Masukkan password admin untuk membuka seluruh menu. Sesi terkunci setelah 10 menit tanpa aktivitas.</p>
 <label for="pinEntry">Password admin</label><input id="pinEntry" name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="Password admin">
-<button class="btn primary">Buka dashboard</button><button type="button" id="backPublic">← Kembali ke Umum</button><p id="loginMsg" role="status"></p></form></section>
+<button class="btn primary">Buka dashboard</button><button type="button" id="backPublic">← Kembali ke Umum</button><a class="portalReturn" href="https://script.google.com/macros/s/AKfycbx8RrhRuQdYw6srA_wKyRO0FtRT2hzQ9D8jVHWC-2zW8p2Wo8jyIR9oMg7dJTgKfYyieA/exec"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Menu Utama</a><p id="loginMsg" role="status"></p></form></section>
 <header id="top"></header><main id="main" class="wrap"></main>
 <footer class="wrap" id="foot"></footer>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
@@ -600,16 +612,16 @@ const sortedUnits=cs=>[...new Set(cs.map(c=>c.unit))].sort((a,b)=>a.localeCompar
 let state,temporary=false,token='',me={},expiry=0,timer,busySync=false;
 const endpoint='https://script.google.com/macros/s/AKfycbw1UezW3KLyJnZsF5Vh23_yXNS-Rd_V94JuXBSeImE-T85Q9NaGFvJ8a8GfZuMXUpar/exec';
 async function api(action,params={}){
- const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({action,token,...params})});
+ const res=await fetch(endpoint,{method:'POST',keepalive:action==='logout',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({action,token,...params})});
  if(!res.ok)throw Error('Koneksi ke server gagal.');
  const x=await res.json();
  if(x.error==='expired'){lock();throw Error('Sesi berakhir.')}
  if(x.error)throw Error(x.error);
  return x
 }
-function lock(){
+function lock(destination){
  if(token)api('logout').catch(()=>{});
- token='';dirty=false;state=null;document.body.replaceChildren();history.replaceState(null,'',location.pathname);location.reload()
+ token='';dirty=false;state=null;document.body.replaceChildren();history.replaceState(null,'',location.pathname);if(typeof destination==='string')location.replace(destination);else location.reload()
 }
 function touch(){if(!token)return;if(Date.now()>=expiry)return lock();expiry=Date.now()+600000;clearTimeout(timer);timer=setTimeout(lock,600000)}
 for(const e of ['pointerdown','keydown','wheel','touchstart'])window.addEventListener(e,touch,{passive:true});
@@ -776,7 +788,7 @@ function render(){
  const active=priority().length;
  $('#top').innerHTML=`<div class="wrap headFlex"><button class="brand" data-act="nav" data-page="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" alt=""><span>Lelang Agunan<small>PNM Cabang Garut</small></span></button>
  <nav>${navs.map(([p,k,t])=>`<button data-act="nav" data-page="${p}" ${page===p?'aria-current="page"':''}>${icon(k,18)}<span>${t}</span></button>`).join('')}</nav>
- <div class="acct"><button class="bell" aria-label="Notifikasi, ${active} prioritas" data-act="priority">${icon('bell',22)}${active?'<i></i>':''}</button><button class="link" id="signal" data-act="sync">Segarkan</button>${me.admin?'<button class="link" data-act="pins">Kelola Akses</button>':''}<button class="btn" title="Kunci dan kembali ke Umum" data-act="lock">${icon('lock',15)}Kunci</button></div></div>`;
+ <div class="acct"><button type="button" class="portalReturn" data-act="portal" title="Kunci sesi dan kembali ke Menu Utama"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Menu Utama</button><button class="bell" aria-label="Notifikasi, ${active} prioritas" data-act="priority">${icon('bell',22)}${active?'<i></i>':''}</button><button class="link" id="signal" data-act="sync">Segarkan</button>${me.admin?'<button class="link" data-act="pins">Kelola Akses</button>':''}<button class="btn" title="Kunci dan kembali ke Umum" data-act="lock">${icon('lock',15)}Kunci</button></div></div>`;
  $('#foot').innerHTML=`<span>${icon('lock',15)} ${temporary?'Penyimpanan tidak tersedia. Data hilang saat dimuat ulang.':privateFile?'Internal · Google Sheets dan Drive':'Simulasi · Data hanya di browser ini'}</span><button data-act="info" class="link">Tentang dashboard</button>`;
  if(temporary)$('#top').insertAdjacentHTML('beforeend','<div class="storeWarning">Mode sementara. Perubahan akan hilang saat halaman ditutup. Unduh hasil sebelum keluar.</div>');if(page==='home')home();else if(page==='units')unitsView();else if(page==='validation')validationView();else if(page==='form')formView();else if(page==='docs')docsView();else historyView();
 }
@@ -1073,6 +1085,7 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('[data-act]');if(!target||working)return;
  const {act,page:p,cid:id,key,index}=target.dataset;
  if(act==='sync')return guard(()=>refresh(true));
+ if(act==='portal')return guard(()=>lock('https://script.google.com/macros/s/AKfycbx8RrhRuQdYw6srA_wKyRO0FtRT2hzQ9D8jVHWC-2zW8p2Wo8jyIR9oMg7dJTgKfYyieA/exec'));
  if(act==='lock')return lock();
  if(act==='pins')return pinPanel();
  unitActions(target,act,key,id,index);validationAction(act,id,key,target);
