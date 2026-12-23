@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#093f36">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ikmN8YTPDdQHBbdrENLKbSoefyp1ECa4DMozsZbIglY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L2eY5hTJ9uWsEqRlTyFJjGtMZsJrbwiwSqIDYkzWh9o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
 
 <style>
@@ -442,7 +442,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section hidden id="lobby"><form id="gate">
 <small>PNM &nbsp; / &nbsp; CABANG GARUT</small><h1>Admin Lelang</h1>
 <p>Masukkan password admin untuk membuka seluruh menu. Sesi terkunci setelah 10 menit tanpa aktivitas.</p>
-<label for="pinEntry">Password admin</label><input id="pinEntry" name="password" type="password" required maxlength="128" autocomplete="current-password" placeholder="Password admin">
+<label for="pinEntry">Password admin</label><input id="pinEntry" name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="Password admin">
 <button class="btn primary">Buka dashboard</button><button type="button" id="backPublic">← Kembali ke Umum</button><p id="loginMsg" role="status"></p></form></section>
 <header id="top"></header><main id="main" class="wrap"></main>
 <footer class="wrap" id="foot"></footer>
@@ -648,10 +648,10 @@ async function refresh(force=false){
 async function pinPanel(){
  try{
  const {users,owner}=await api('users');
- const input=(name,label)=>`<label>${label}<input type="password" name="${name}" autocomplete="new-password" minlength="15" maxlength="128" required></label>`;
+ const input=(name,label)=>`<label>${label}<input type="password" name="${name}" autocomplete="new-password" minlength="8" maxlength="128" required></label>`;
  const fields=input('code','Password baru')+input('repeat','Ulangi password');
  dialog('Kelola Akses',`<p>Masuk sebagai <b>${esc(me.name)}</b> · ${owner?'Admin utama':'Admin'}</p>
- <p class="pwhelp">Gunakan 15–128 karakter dengan setidaknya satu huruf. Angka, spasi, dan simbol diperbolehkan. Huruf besar dan kecil dibedakan.</p>
+ <p class="pwhelp">Gunakan 8–128 karakter dengan setidaknya satu huruf. Angka, spasi, dan simbol diperbolehkan. Huruf besar dan kecil dibedakan.</p>
  ${owner?'<h3>Admin tambahan</h3>'+(users.map(u=>`<div class="pinrow"><b>${esc(u.name)}</b><button class="btn" data-revoke="${esc(u.id)}">Cabut akses</button></div>`).join('')||'<p>Belum ada admin tambahan.</p>')+
  `<details><summary>Tambah admin</summary><form id="addUser" class="pwForm"><label>Nama admin<input name="person" autocomplete="off" maxlength="60" required></label>${fields}<p>Admin dapat mengakses data nasabah dan memperbarui progres lelang.</p><button class="btn primary">Tambah admin</button></form></details>`:''}
  <hr><h3>Ganti password saya</h3><form id="rotate" class="pwForm"><label>Password saat ini<input name="current" type="password" autocomplete="current-password" required></label>${fields}<button class="btn primary">Ganti dan kunci</button></form><p id="pinerr" role="alert"></p>`);
