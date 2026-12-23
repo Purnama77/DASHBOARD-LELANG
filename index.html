@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#093f36">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z9nT+9OvyPyexyGEShiS5eoyw85OFr/X3Y1GJ3X0VSw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3H6qT0nisOWHcaduItNiqHjYk7kSobNTOSDFyoUKgmA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
 
 <style>
@@ -1708,6 +1708,20 @@ function reportPosition(c,x){
  }
  return x.status===1?'Dalam proses · tahap belum dicatat':'Belum diproses';
 }
+// Server timestamps are already in WIB. Keep local calendar and clock components.
+function excelUpdateTime(log){
+ if(!log)return [null,null];
+ const stamp=String(log.savedAt||'').trim();
+ const [date,time]=stamp?stamp.split(/[ T]/):[log.date,log.time];
+ let day=null,clock=null;
+ if(/^\d{4}-\d{2}-\d{2}$/.test(date)){
+  const parsed=new Date(date+'T00:00:00Z');
+  if(Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===date)day=parsed.getTime()/86400000+25569;
+ }
+ const match=/^([01]?\d|2[0-3])[:.]([0-5]\d)(?:[:.]([0-5]\d))?$/.exec(String(time||'').trim());
+ if(match)clock=(Number(match[1])*3600+Number(match[2])*60+Number(match[3]||0))/86400;
+ return [day,clock];
+}
 function adminReport(snapshot){
  const latest=new Map();
  for(const h of snapshot.history)if(!latest.has(h.cid))latest.set(h.cid,h);
@@ -1722,9 +1736,11 @@ function adminReport(snapshot){
   };
   const position=dual?[...new Set(c.sources.map(s=>reportPosition(c,s)))]:[reportPosition(c,x)];
   const stage=position.length===1?position[0]:c.sources.map(s=>s.type+': '+reportPosition(c,s)).join(' / ');
-  return {cells:[c.name,c.unit,field('kecamatan'),field('pcr'),x.disputed?'Perlu validasi WO / NPL':x.os??'Belum tersedia',ever,stage,updateAuthor(latest.get(c.id))]};
+  const log=latest.get(c.id);
+  const category=dual?'WO / NPL (perlu validasi)':x.type;
+  return {cells:[String(accountDisplay(c)||''),c.name,c.unit,field('kecamatan'),field('pcr'),category,x.disputed?'Perlu validasi WO / NPL':x.os??'Belum tersedia',ever,stage,updateAuthor(log),...excelUpdateTime(log)]};
  });
- return {name:'Monitoring Lelang',labels:['Nama Nasabah','Unit','Kecamatan','Nama PCR','OS Final / Saldo Nominatif (Rp)','Pernah atau Belum Lelang','Posisi Tahapan Lelang','Admin Terakhir'],widths:[34,14,26,30,32,28,56,32],amounts:[4],rows};
+ return {name:'Monitoring Lelang',labels:['No. Rekening','Nama Nasabah','Unit','Kecamatan','Nama PCR','Kategori','OS Final / Saldo Nominatif (Rp)','Pernah atau Belum Lelang','Posisi Tahapan Lelang','Admin Terakhir','Tanggal Update Terakhir (WIB)','Jam Update Terakhir (WIB)'],widths:[26,34,14,26,30,26,32,28,56,32,29,26],amounts:[6],dateColumn:10,timeColumn:11,rows};
 }
 let exportingAdmin=false;
 async function pullAdmin(btn){
@@ -1794,12 +1810,12 @@ function workbook(report){
  const char=i=>String.fromCharCode(65+i);
  const makeRow=({cells,os,st},i)=>`<row r="${i+1}" ht="${i?29:34}" customHeight="1">${cells.map((value,j)=>{
    const key=char(j)+(i+1),num=i&&typeof value==='number',price=num&&amounts.includes(j);
-   const sty=!i?1:os&&[3,7,10].includes(j)?4:st&&[4,8].includes(j)?5:price?3:2;
+   const sty=!i?1:num&&j===report.dateColumn?6:num&&j===report.timeColumn?7:os&&[3,7,10].includes(j)?4:st&&[4,8].includes(j)?5:price?3:2;
    const content=num?`<v>${price?(value/100).toFixed(2):value}</v>`:`<is><t xml:space="preserve">${clean(value)}</t></is>`;
    return value==null?`<c r="${key}" s="${sty}"/>`:`<c r="${key}" s="${sty}" t="${num?'n':'inlineStr'}">${content}</c>`
  }).join('')}</row>`;
  const grid=`<worksheet xmlns="${main}"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${[{cells:headers},...rows].map(makeRow).join('')}</sheetData><autoFilter ref="A1:${char(headers.length-1)}${rows.length+1}"/></worksheet>`;
- const styles=`<styleSheet xmlns="${main}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${['FF095345','FFFFF1CA','FFFFDDD8'].map(v=>`<fill><patternFill patternType="solid"><fgColor rgb="${v}"/><bgColor indexed="64"/></patternFill></fill>`).join('')}</fills><borders count="2"><border/><border><bottom style="thin"><color rgb="FFDEEBE6"/></bottom></border></borders><cellStyleXfs count="1"><xf fontId="0" fillId="0" borderId="0" numFmtId="0"/></cellStyleXfs><cellXfs count="6">${[0,2,0,0,3,4].map((fill,i)=>`<xf xfId="0" fontId="${i===1?1:0}" fillId="${fill}" borderId="${i?1:0}" numFmtId="${[3,4].includes(i)?4:0}" applyFill="1" applyFont="1" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ const styles=`<styleSheet xmlns="${main}"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="hh:mm:ss"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${['FF095345','FFFFF1CA','FFFFDDD8'].map(v=>`<fill><patternFill patternType="solid"><fgColor rgb="${v}"/><bgColor indexed="64"/></patternFill></fill>`).join('')}</fills><borders count="2"><border/><border><bottom style="thin"><color rgb="FFDEEBE6"/></bottom></border></borders><cellStyleXfs count="1"><xf fontId="0" fillId="0" borderId="0" numFmtId="0"/></cellStyleXfs><cellXfs count="8">${[0,2,0,0,3,4,0,0].map((fill,i)=>`<xf xfId="0" fontId="${i===1?1:0}" fillId="${fill}" borderId="${i?1:0}" numFmtId="${[0,0,0,4,4,0,164,165][i]}" applyFill="1" applyFont="1" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
  const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
  return storedZip({
  '[Content_Types].xml':`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${mime}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${mime}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${mime}styles+xml"/></Types>`,
