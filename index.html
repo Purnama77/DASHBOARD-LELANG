@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#093f36">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iXA+N8R0GEWHHkY7JyQ4WCOq7XJ3wdegRav1rOXouuk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TyB+qyAzAjtZYQvmWcyqbiOXSPDhmYL36W3tU8/ofPA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
 
 <style>
@@ -363,68 +363,75 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #publicBoard[hidden],#lobby[hidden],body:has(#publicBoard:not([hidden])) :is(#main,#foot,#top){display:none!important}
 #publicBoard .pg{width:min(1440px,94%);margin:auto}
 #publicBoard .pbar{background:#093e36;color:white}
-#publicBoard .lineup{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-#publicBoard .pbar .pg{padding:16px 0}
-#publicBoard .wordmark{font-size:19px;font-weight:700;line-height:1.2;display:flex;gap:12px;align-items:center}
-#publicBoard .wordmark small{display:block;color:#b7dcd2;font-size:13px;font-weight:500;margin-top:4px}
-#publicBoard .sig{background:#baf0ce;color:#093e36;display:grid;place-items:center;border-radius:12px;width:45px;height:45px}
-#publicBoard .seg{display:inline-flex;align-items:center;background:#e4eeeb;border-radius:12px;padding:4px;gap:2px}
-#publicBoard button,#publicBoard select{font:600 14px DM,Arial,sans-serif;min-width:0;padding:10px 15px;border:0;border-radius:9px;color:inherit;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-#publicBoard .seg button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #143d3020;color:#075344}
-#publicBoard .pbar .seg{background:#ffffff19}
-#publicBoard .pbar .seg button[aria-pressed=true]{background:#bcf1cf}
-#publicBoard .pintro{margin:26px 0 16px}
-#publicBoard .sub{font-size:13px;color:#58736d;line-height:1.55}
-#publicBoard select,#publicBoard #pubReload{background:white;border:1px solid #cbdcd7;width:auto}
-#publicBoard .strip,#publicBoard .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
-#publicBoard .box{background:white;border:1px solid #dce8e4;border-radius:18px;padding:20px;min-width:0;box-shadow:0 3px 9px #07463804}
-#publicBoard .kbig{font-size:34px;line-height:1.2;font-weight:750;letter-spacing:-1px;margin:14px 0 3px}
-#publicBoard .kbig small{font-size:14px;letter-spacing:0;font-weight:550}
-#publicBoard .detail{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;margin-top:9px;font-size:13px}
-#publicBoard .breaks{border-top:1px solid #e3ece8;margin-top:15px;padding-top:4px}
-#publicBoard .strip .box:first-child{background:#0c5145;color:white}
-#publicBoard .strip .box:first-child .breaks{border-color:#ffffff30;color:#caefde}
-#publicBoard .plabel{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px}
-#publicBoard .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tone)}
-#publicBoard .pplot{margin-top:17px}
-#publicBoard .track{background:#eef3f1;border-radius:7px;height:9px;overflow:hidden;margin-top:6px}
-#publicBoard .track i{display:block;height:100%;background:var(--tone);border-radius:7px}
-#publicBoard h2{font-size:18px;margin:0}
-#publicBoard .xscroll{overflow:auto;margin-top:15px}
-#publicBoard table{width:100%;border-collapse:separate;border-spacing:0;min-width:890px;font-size:13px;display:table}
-#publicBoard thead{display:table-header-group}
-#publicBoard tr{display:table-row}
-#publicBoard td,#publicBoard th{display:table-cell;padding:12px 10px;text-align:right;white-space:nowrap;color:inherit;border-bottom:1px solid #e5eeeb;font-size:13px;letter-spacing:0;text-transform:none}
-#publicBoard thead th{background:#eff5f2;font-weight:700}
-#publicBoard thead tr:first-child th{text-align:center}
-#publicBoard .sticky{position:sticky;left:0;text-align:left;z-index:1;background:#fff;min-width:106px}
-#publicBoard .sum>*{background:#def3e9;font-weight:750}
-#publicBoard .sticky button{color:#087459;padding:0;text-decoration:underline}
-#publicBoard td:nth-child(even){font-weight:700}
-#publicBoard .pnote{padding:14px 0 28px;max-width:1150px}
-#publicBoard .warning{font-size:13px;color:#895617;margin-top:8px}
-#publicBoard .noVal{font-weight:400;color:#6d7471}
+:is(#publicBoard,#adminRings) .lineup{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+:is(#publicBoard,#adminRings) .pbar .pg{padding:16px 0}
+:is(#publicBoard,#adminRings) .wordmark{font-size:19px;font-weight:700;line-height:1.2;display:flex;gap:12px;align-items:center}
+:is(#publicBoard,#adminRings) .wordmark small{display:block;color:#b7dcd2;font-size:13px;font-weight:500;margin-top:4px}
+:is(#publicBoard,#adminRings) .sig{background:#baf0ce;color:#093e36;display:grid;place-items:center;border-radius:12px;width:45px;height:45px}
+:is(#publicBoard,#adminRings) .seg{display:inline-flex;align-items:center;background:#e4eeeb;border-radius:12px;padding:4px;gap:2px}
+:is(#publicBoard,#adminRings) button,:is(#publicBoard,#adminRings) select{font:600 14px DM,Arial,sans-serif;min-width:0;padding:10px 15px;border:0;border-radius:9px;color:inherit;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+:is(#publicBoard,#adminRings) .seg button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #143d3020;color:#075344}
+:is(#publicBoard,#adminRings) .pbar .seg{background:#ffffff19}
+:is(#publicBoard,#adminRings) .pbar .seg button[aria-pressed=true]{background:#bcf1cf}
+:is(#publicBoard,#adminRings) .pintro{margin:26px 0 16px}
+:is(#publicBoard,#adminRings) .sub{font-size:13px;color:#58736d;line-height:1.55}
+:is(#publicBoard,#adminRings) select,:is(#publicBoard,#adminRings) #pubReload{background:white;border:1px solid #cbdcd7;width:auto}
+:is(#publicBoard,#adminRings) .strip,:is(#publicBoard,#adminRings) .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+:is(#publicBoard,#adminRings) .box{background:white;border:1px solid #dce8e4;border-radius:18px;padding:20px;min-width:0;box-shadow:0 3px 9px #07463804}
+:is(#publicBoard,#adminRings) .kbig{font-size:34px;line-height:1.2;font-weight:750;letter-spacing:-1px;margin:14px 0 3px}
+:is(#publicBoard,#adminRings) .kbig small{font-size:14px;letter-spacing:0;font-weight:550}
+:is(#publicBoard,#adminRings) .detail{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;margin-top:9px;font-size:13px}
+:is(#publicBoard,#adminRings) .breaks{border-top:1px solid #e3ece8;margin-top:15px;padding-top:4px}
+:is(#publicBoard,#adminRings) .strip .box:first-child{background:#0c5145;color:white}
+:is(#publicBoard,#adminRings) .strip .box:first-child .breaks{border-color:#ffffff30;color:#caefde}
+:is(#publicBoard,#adminRings) .plabel{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px}
+:is(#publicBoard,#adminRings) .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tone)}
+:is(#publicBoard,#adminRings) .pplot{margin-top:17px}
+:is(#publicBoard,#adminRings) .track{background:#eef3f1;border-radius:7px;height:9px;overflow:hidden;margin-top:6px}
+:is(#publicBoard,#adminRings) .track i{display:block;height:100%;background:var(--tone);border-radius:7px}
+:is(#publicBoard,#adminRings) h2{font-size:18px;margin:0}
+:is(#publicBoard,#adminRings) .xscroll{overflow:auto;margin-top:15px}
+:is(#publicBoard,#adminRings) table{width:100%;border-collapse:separate;border-spacing:0;min-width:890px;font-size:13px;display:table}
+:is(#publicBoard,#adminRings) thead{display:table-header-group}
+:is(#publicBoard,#adminRings) tr{display:table-row}
+:is(#publicBoard,#adminRings) td,:is(#publicBoard,#adminRings) th{display:table-cell;padding:12px 10px;text-align:right;white-space:nowrap;color:inherit;border-bottom:1px solid #e5eeeb;font-size:13px;letter-spacing:0;text-transform:none}
+:is(#publicBoard,#adminRings) thead th{background:#eff5f2;font-weight:700}
+:is(#publicBoard,#adminRings) thead tr:first-child th{text-align:center}
+:is(#publicBoard,#adminRings) .sticky{position:sticky;left:0;text-align:left;z-index:1;background:#fff;min-width:106px}
+:is(#publicBoard,#adminRings) .sum>*{background:#def3e9;font-weight:750}
+:is(#publicBoard,#adminRings) .sticky button{color:#087459;padding:0;text-decoration:underline}
+:is(#publicBoard,#adminRings) td:nth-child(even){font-weight:700}
+:is(#publicBoard,#adminRings) .pnote{padding:14px 0 28px;max-width:1150px}
+:is(#publicBoard,#adminRings) .warning{font-size:13px;color:#895617;margin-top:8px}
+:is(#publicBoard,#adminRings) .noVal{font-weight:400;color:#6d7471}
 #gate #backPublic{background:transparent;color:#0d5b4d;border:0;padding:5px}
-@media(max-width:1050px){#publicBoard .figures{grid-template-columns:1fr 1fr}#publicBoard .figures>.box:first-child{grid-column:1/-1}#publicBoard .detail{font-size:12px}#publicBoard .box{padding:15px}}
-@media(max-width:840px){#publicBoard .strip,#publicBoard .figures{grid-template-columns:1fr;gap:10px}#publicBoard h1{font-size:26px}#publicBoard .pbar .pg{gap:14px}#publicBoard .kbig{font-size:27px;margin-top:8px}#publicBoard .seg button{padding:9px 11px}#publicBoard .wordmark{font-size:16px}#publicBoard .pg{width:92%}#publicBoard .pintro{margin-top:17px}#publicBoard .seg{max-width:100%}#publicBoard .pbar .seg{width:100%}#publicBoard .pbar button{flex:1}}
-#publicBoard .pcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:18px}@media(max-width:700px){#publicBoard .pcmp{grid-template-columns:1fr}}
-#publicBoard .ringCard{container-type:inline-size}
-#publicBoard .ringHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px;min-height:106px}
-#publicBoard .ringHead .kbig{margin:0 0 3px}
-#publicBoard .ringHead strong{font-size:clamp(13px,4.5cqw,17px);overflow-wrap:anywhere}
-#publicBoard .ringPlot{border-radius:50%;width:clamp(84px,30cqw,116px);aspect-ratio:1;display:grid;place-items:center;flex-shrink:0}
-#publicBoard .ringPlot>div{background:white;width:70%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:14px;line-height:1.2}
-#publicBoard .ringPlot span{font-size:11px;margin-top:3px}
-#publicBoard .ringCard:first-child .ringPlot>div{background:#0c5145}
-#publicBoard .ringTitle{border-top:1px solid #809d9738;display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;padding:14px 0 5px;font-size:15px}
-#publicBoard .ringTitle span{font-size:12px;font-weight:600}
-#publicBoard .ringRow{display:grid;grid-template-columns:10px 1fr auto;align-items:baseline;gap:8px;padding:8px 0;font-size:13px;line-height:1.35}
-#publicBoard .ringRow i{width:10px;height:10px;border-radius:50%}
-#publicBoard .ringRow small{display:block;font-size:12px;color:#506963;margin-top:3px}
-#publicBoard .ringCard:first-child :is(.ringRow small,.ringNote){color:#cfebe4}
-#publicBoard .ringNote{font-size:12px;margin-top:10px;color:#58736d}
-#publicBoard .ringRow strong{font-size:14px}
-@container(max-width:300px){#publicBoard .ringRow small{font-size:11px}#publicBoard .ringPlot span{font-size:10px}#publicBoard .ringHead .kbig{font-size:27px}}
+@media(max-width:1050px){:is(#publicBoard,#adminRings) .figures{grid-template-columns:1fr 1fr}:is(#publicBoard,#adminRings) .figures>.box:first-child{grid-column:1/-1}:is(#publicBoard,#adminRings) .detail{font-size:12px}:is(#publicBoard,#adminRings) .box{padding:15px}}
+@media(max-width:840px){:is(#publicBoard,#adminRings) .strip,:is(#publicBoard,#adminRings) .figures{grid-template-columns:1fr;gap:10px}:is(#publicBoard,#adminRings) h1{font-size:26px}:is(#publicBoard,#adminRings) .pbar .pg{gap:14px}:is(#publicBoard,#adminRings) .kbig{font-size:27px;margin-top:8px}:is(#publicBoard,#adminRings) .seg button{padding:9px 11px}:is(#publicBoard,#adminRings) .wordmark{font-size:16px}:is(#publicBoard,#adminRings) .pg{width:92%}:is(#publicBoard,#adminRings) .pintro{margin-top:17px}:is(#publicBoard,#adminRings) .seg{max-width:100%}:is(#publicBoard,#adminRings) .pbar .seg{width:100%}:is(#publicBoard,#adminRings) .pbar button{flex:1}}
+:is(#publicBoard,#adminRings) .pcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:18px}@media(max-width:700px){:is(#publicBoard,#adminRings) .pcmp{grid-template-columns:1fr}}
+:is(#publicBoard,#adminRings) .ringCard{container-type:inline-size}
+:is(#publicBoard,#adminRings) .ringHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px;min-height:106px}
+:is(#publicBoard,#adminRings) .ringHead .kbig{margin:0 0 3px}
+:is(#publicBoard,#adminRings) .ringHead strong{font-size:clamp(13px,4.5cqw,17px);overflow-wrap:anywhere}
+:is(#publicBoard,#adminRings) .ringPlot{border-radius:50%;width:clamp(84px,30cqw,116px);aspect-ratio:1;display:grid;place-items:center;flex-shrink:0}
+:is(#publicBoard,#adminRings) .ringPlot>div{background:white;width:70%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:14px;line-height:1.2}
+:is(#publicBoard,#adminRings) .ringPlot span{font-size:11px;margin-top:3px}
+:is(#publicBoard,#adminRings) .ringCard:first-child .ringPlot>div{background:#0c5145}
+:is(#publicBoard,#adminRings) .ringTitle{border-top:1px solid #809d9738;display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;padding:14px 0 5px;font-size:15px}
+:is(#publicBoard,#adminRings) .ringTitle span{font-size:12px;font-weight:600}
+:is(#publicBoard,#adminRings) .ringRow{display:grid;grid-template-columns:10px 1fr auto;align-items:baseline;gap:8px;padding:8px 0;font-size:13px;line-height:1.35}
+:is(#publicBoard,#adminRings) .ringRow i{width:10px;height:10px;border-radius:50%}
+:is(#publicBoard,#adminRings) .ringRow small{display:block;font-size:12px;color:#506963;margin-top:3px}
+:is(#publicBoard,#adminRings) .ringCard:first-child :is(.ringRow small,.ringNote){color:#cfebe4}
+:is(#publicBoard,#adminRings) .ringNote{font-size:12px;margin-top:10px;color:#58736d}
+:is(#publicBoard,#adminRings) .ringRow strong{font-size:14px}
+@container(max-width:300px){:is(#publicBoard,#adminRings) .ringRow small{font-size:11px}:is(#publicBoard,#adminRings) .ringPlot span{font-size:10px}:is(#publicBoard,#adminRings) .ringHead .kbig{font-size:27px}}
+
+#adminRings{margin:16px 0 0;font-variant-numeric:tabular-nums}
+#adminRings .strip{margin-bottom:12px}
+#adminRings .ringHead strong{font-weight:700}
+#adminRings .seg button{height:auto}
+#adminRings .ringCard{min-width:0}
+@media(max-width:1000px){#adminRings .strip{grid-template-columns:1fr}}
 </style>
 <section id="publicBoard">
 <div class="pbar"><div class="pg lineup"><div class="wordmark"><span class="sig" id="pubMark"></span><span>Monitoring Lelang<small>PNM Cabang Garut</small></span></div><div class="seg"><button aria-pressed="true" id="viewPublic">Umum</button><button id="viewAdmin">Admin</button></div></div></div>
@@ -1241,13 +1248,8 @@ const choices=ls=>[...new Set(ls.map(v=>v||'Belum diisi'))].sort((a,b)=>a.locale
 const options=(ls,sel,all)=>opt('',all,sel)+ls.map(v=>opt(v,v,sel)).join('');
 const reduceBase=()=>ledger().filter(byUnit).filter(byPCR);
 const keyButton=(key,body,cls='')=>`<button type="button" class="${cls} ${bucket===key?'isOn':''}" data-act="bucket" data-key="${esc(key)}">${body}</button>`;
-function portfolioCards(){
- const data=types.map(t=>ledger(t).filter(byUnit).filter(byPCR));
- return '<div class="portCards">'+data.map((rs,i)=>{
-  const a=stats(rs);
-  const label=['Gabungan · Rekening unik','Nasabah WO','Nasabah NPL'][i],caption=['OS gabungan','Saldo nominatif','OS final'][i];
-  return `<button class="card portCard pc${i}" data-act="kind" data-key="${types[i]}" aria-pressed="${kind===types[i]}"><span class="pcTop">${label}<span class="pcIcon">${icon(['layers','folder','form'][i],19)}</span></span><strong>${countStr(a.n)} <small>NOA</small></strong><span class="pcMoney">${a.formatted}</span><span class="pcFoot">${caption} · ${countStr(a.n-a.missing)} NOA dengan OS</span></button>`
- }).join('')+'</div>'
+function portfolioCards(inUnits=false){
+ return '<div id="adminRings">'+adminOverview(inUnits)+'</div>'
 }
 function statusCard(rs){
  const rows=labels.map((s,i)=>({s,i,a:stats(rs.filter(r=>r.x.status===i))})).filter(x=>x.i!==4||x.a.n);
@@ -1328,13 +1330,13 @@ function filterModal(){
 function unitsView(){
  const modes={status:'Status lelang',result:'Hasil & recovery',stages:'Tahapan proses',renvoi:'Renvoi persero'};
  $('#main').innerHTML=titleRow('Progres Unit','Rekening dan OS per unit. Pilih angka untuk melihat nasabah.',addButton+`<button class="btn primary" data-act="pick">${icon('edit')}Perbarui Progres</button>`)+
- portfolioCards()+summaryNote()+`<section class="card unitBoard"><div class="tools"><h2>${kind||'Gabungan'} · ${sortedUnits(state.cs).length} unit</h2><div class="filters">
+ portfolioCards(true)+'<div id="unitRingNote">'+summaryNote()+'</div>'+`<section class="card unitBoard"><div class="tools"><h2>${kind||'Gabungan'} · ${sortedUnits(state.cs).length} unit</h2><div class="filters">
  <label class="search">${icon('search',16)}<input id="unitQ" type="search" placeholder="Cari unit" aria-label="Cari unit" value="${esc(unitQuery)}"></label>
  <select id="unitMode" aria-label="Jenis rekap">${Object.entries(modes).map(([k,s])=>opt(k,s,unitMode)).join('')}</select>
  <select id="osView" aria-label="Tampilkan NOA atau OS">${opt('0','NOA',Number(osView))}${opt('1','OS (Rp)',Number(osView))}</select></div></div><div id="unitRows"></div></section>`;
- $('#unitQ').oninput=e=>{unitQuery=e.target.value;unitRows()};
+ $('#unitQ').oninput=e=>{unitQuery=e.target.value;updateUnitRings();$('#unitRingNote').innerHTML=summaryNote();unitRows()};
  $('#unitMode').onchange=e=>{unitMode=e.target.value;unitRows()};
- $('#osView').onchange=e=>{osView=e.target.value==='1';unitRows()};unitRows()
+ $('#osView').onchange=e=>{osView=e.target.value==='1';updateUnitRings();unitRows()};unitRows()
 }
 function unitRows(){
  const rs=ledger().filter(r=>match(r.c.unit,unitQuery));
@@ -1356,6 +1358,11 @@ function unitActions(target,act,key,id,index){
  if(act==='timeline'){timeline(id)}
  if(act==='editUnit')guard(()=>{returnUnit=page==='units';showForm(id,key)});
  if(act==='drillUnit'){unit=target.dataset.unit||'';pcr='';clearList();bucket=key||'';go('home');scrollList()}
+ if(act==='ringMetric'){
+   if(page==='units'){osView=key==='1';$('#osView').value=key;updateUnitRings();unitRows()}
+   else{adminMetric=Number(key);$('#adminRings').innerHTML=adminOverview()}
+   return
+ }
  if(act==='kind'){kind=key;clearList();if(!ledger().filter(byUnit).some(byPCR))pcr='';if(page==='units')unitsView();else home()}
  if(act==='bucket'){if(key==='dual'){openValidation(unit,'pending',pcr,kind);return}clearList();bucket=key;home();scrollList()}
  if(act==='data')guard(()=>{if(page==='form'){uploads=[];formView()}openChoice(getC(id))?basisDialog(getC(id)):dataDialog(getC(id))});
@@ -1477,7 +1484,7 @@ function accountDisplay(c){
 }
 const moneyDelta=n=>n==null?'—':(n>0?'+':n<0?'−':'')+money(Math.abs(n));
 function summaryNote(){
- const a=ledger('').filter(byUnit).filter(r=>!pcr||!!current(r.c,kind)&&byPCR({x:current(r.c,kind)}));
+ const a=ledger('').filter(r=>page==='units'?match(r.c.unit,unitQuery):byUnit(r)).filter(r=>!pcr||!!current(r.c,kind)&&byPCR({x:current(r.c,kind)}));
  const total=k=>a.filter(r=>matches(r,k)).length;
  const pending=total('dual'),different=a.filter(r=>r.dual&&(r.alt||r.diff)).length,missing=total('missing');
  const info=[];
@@ -1709,12 +1716,7 @@ const pubSum=(list,t,k)=>list.reduce((a,u)=>a.map((n,i)=>n+(u[t][k]?.[i]||0)),[0
 const pubOS=([n,os,missing])=>n>0&&n===missing?'—':money(os)+(missing?' *':'');
 const pubNoa=r=>countStr(r[0])+' NOA';
 const both=r=>pubNoa(r)+' · '+pubOS(r);
-function pubDraw(){
- if(!overview)return;
- const list=overview.units.filter(u=>!scopeUnit||scopeUnit===u.name);
- const valOf=(k,t=series)=>pubSum(list,t,k);
- $('#pubTitle').textContent=scopeUnit?'Progres unit '+scopeUnit:'Progres lelang cabang';
- const makeBtn=(k,label,selected,attr)=>`<button data-${attr}="${k}" aria-pressed="${selected===k}">${label}</button>`;
+function makeRings(valOf,series,measure){
  const all=['Belum lelang','Sedang proses','Selesai lelang','Tidak bisa lelang','Status berbeda'].map((v,i)=>[['s'+i],v,['#8ed8c9','#ffc35b','#52d89c','#ff998b','#beabff'][i]]).filter(([ks])=>ks[0]!=='s4'||valOf('s4')[0]);
  const proc=[
  [[0,1],'Penentuan nasabah','#8b66ad'],
@@ -1750,6 +1752,55 @@ function pubDraw(){
  ${total[2]?'<div class="ringNote">* OS belum tersedia untuk '+countStr(total[2])+' rekening.</div>':''}</section>`
  }
  const cards=ringPanel('total','Total portofolio','#abedcc',all,'Status portofolio')+ringPanel('s1','Sedang proses lelang','#da9022',proc,'Jenis proses')+ringPanel('s2','Sudah selesai lelang','#148769',ends,'Hasil lelang');
+ return {cards,all,proc,ends};
+}
+
+let adminMetric=0;
+const ringStages=catalog.map(t=>t.name.toLowerCase());
+function adminProcess(c,x){
+ const pos=(x.pos==='Berbeda'&&openChoice(c)?'':String(x.pos||'')).trim().toLowerCase();
+ let i=/penunjukan pelelang/i.test(pos)?21:ringStages.indexOf(pos);
+ if(i<0&&/menunggu (keputusan|putusan|persetujuan)/.test(pos))i=42;
+ if(i<0&&/pemberkasan|pengumpulan berkas|kelengkapan berkas/.test(pos))i=43;
+ if(i<0)i=catalog.findIndex(t=>{const v=c.items[t.id];return v&&v.status>0&&v.status<4});
+ return 'p'+(i<0?(pos?44:41):i);
+}
+function ringTotals(list){
+ const agg={};
+ function add(k,x){const a=agg[k]||(agg[k]=[0,0,0]);a[0]++;if(x.os==null)a[2]++;else a[1]+=x.os}
+ for(const {c,x} of list){
+  add('total',x);add('s'+x.status,x);
+  if(x.status===1)add(adminProcess(c,x),x);
+  if(x.status===2){const i=['Terjual','TAP','Batal'].indexOf(outcome(c));add('r'+(i<0?3:i),x)}
+ }
+ return agg
+}
+function adminOverview(inUnits=false){
+ const code=kind||'ALL',metric=inUnits?Number(osView):adminMetric;
+ const groups={};
+ for(const t of types){
+ const rows=[];
+ for(const c of state.cs){
+   if(inUnits?!match(c.unit,unitQuery):!byUnit({c}))continue;
+   const x=current(c,t);
+   if(x&&(inUnits||byPCR({x})))rows.push({c,x})
+ }
+ groups[t||'ALL']=ringTotals(rows)
+ }
+ const get=(k,t=code)=>groups[t][k]||[0,0,0];
+ const tab=(label,action,key,active)=>`<button type="button" data-act="${action}" data-key="${key}" aria-pressed="${active}">${label}</button>`;
+ return `<div class="lineup"><div class="seg" role="group" aria-label="Portofolio">${types.map(t=>tab(t||'Gabungan','kind',t,t===kind)).join('')}</div>
+ <div class="seg" role="group" aria-label="Ukuran diagram donat">${['NOA','OS'].map((v,i)=>tab(v,'ringMetric',i,i===metric)).join('')}</div></div><div class="strip">${makeRings(get,code,metric).cards}</div>`
+}
+function updateUnitRings(){const area=$('#adminRings');if(area)area.innerHTML=adminOverview(true)}
+
+function pubDraw(){
+ if(!overview)return;
+ const list=overview.units.filter(u=>!scopeUnit||scopeUnit===u.name);
+ const valOf=(k,t=series)=>pubSum(list,t,k);
+ $('#pubTitle').textContent=scopeUnit?'Progres unit '+scopeUnit:'Progres lelang cabang';
+ const makeBtn=(k,label,selected,attr)=>`<button data-${attr}="${k}" aria-pressed="${selected===k}">${label}</button>`;
+ const {cards,all,proc,ends}=makeRings(valOf,series,measure);
  function chart(title,rows,denom){
  const base=valOf(denom)[measure];
  return `<div class="box"><h2>${title}</h2><div class="sub">${groupTitle[series]} · ${both(valOf(denom))}</div>${rows.map(([key,label,color])=>{
