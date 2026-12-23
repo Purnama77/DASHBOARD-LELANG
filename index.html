@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#093f36">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pb+2OHQQJXPm+fzB9MlKht7W68O6RSY6Q/Bj3eC82nY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3YPmAhxsvgWZXqDy0Y+AeMnjaPrBhtKYQvlIjqEHanY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
 
 <style>
@@ -358,11 +358,67 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #top .acct .link{font-size:12px;color:inherit}
 @media(max-width:1380px){#top .headFlex{flex-wrap:wrap;height:auto;padding-block:9px}#top .acct{gap:7px;max-width:100%}#top .acct button{font-size:11px}#top .acct .btn{padding:6px}}
 @media(max-width:1380px){#top .headFlex{display:flex;gap:4px}#top nav{order:3;width:100%;overflow-x:auto;justify-content:start;flex:1 0 100%}#top nav button{flex:1;min-height:42px;white-space:nowrap}#top .acct{justify-content:flex-end}}@media(max-width:600px){#top .acct{width:100%;justify-content:space-between}#top .brand{margin:5px 0}}</style>
-<section id="lobby"><form id="gate">
-<small>PNM &nbsp; / &nbsp; CABANG GARUT</small><h1>Monitoring Lelang</h1>
+<style>
+#publicBoard{min-height:100vh;background:#f3f7f6;color:#133a33;font-variant-numeric:tabular-nums}
+#publicBoard[hidden],#lobby[hidden],body:has(#publicBoard:not([hidden])) :is(#main,#foot,#top){display:none!important}
+#publicBoard .pg{width:min(1440px,94%);margin:auto}
+#publicBoard .pbar{background:#093e36;color:white}
+#publicBoard .lineup{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#publicBoard .pbar .pg{padding:16px 0}
+#publicBoard .wordmark{font-size:19px;font-weight:700;line-height:1.2;display:flex;gap:12px;align-items:center}
+#publicBoard .wordmark small{display:block;color:#b7dcd2;font-size:13px;font-weight:500;margin-top:4px}
+#publicBoard .sig{background:#baf0ce;color:#093e36;display:grid;place-items:center;border-radius:12px;width:45px;height:45px}
+#publicBoard .seg{display:inline-flex;align-items:center;background:#e4eeeb;border-radius:12px;padding:4px;gap:2px}
+#publicBoard button,#publicBoard select{font:600 14px DM,Arial,sans-serif;min-width:0;padding:10px 15px;border:0;border-radius:9px;color:inherit;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#publicBoard .seg button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #143d3020;color:#075344}
+#publicBoard .pbar .seg{background:#ffffff19}
+#publicBoard .pbar .seg button[aria-pressed=true]{background:#bcf1cf}
+#publicBoard .pintro{margin:26px 0 16px}
+#publicBoard .sub{font-size:13px;color:#58736d;line-height:1.55}
+#publicBoard select,#publicBoard #pubReload{background:white;border:1px solid #cbdcd7;width:auto}
+#publicBoard .strip,#publicBoard .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+#publicBoard .box{background:white;border:1px solid #dce8e4;border-radius:18px;padding:20px;min-width:0;box-shadow:0 3px 9px #07463804}
+#publicBoard .kbig{font-size:34px;line-height:1.2;font-weight:750;letter-spacing:-1px;margin:14px 0 3px}
+#publicBoard .kbig small{font-size:14px;letter-spacing:0;font-weight:550}
+#publicBoard .detail{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;margin-top:9px;font-size:13px}
+#publicBoard .breaks{border-top:1px solid #e3ece8;margin-top:15px;padding-top:4px}
+#publicBoard .strip .box:first-child{background:#0c5145;color:white}
+#publicBoard .strip .box:first-child .breaks{border-color:#ffffff30;color:#caefde}
+#publicBoard .plabel{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px}
+#publicBoard .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tone)}
+#publicBoard .pplot{margin-top:17px}
+#publicBoard .track{background:#eef3f1;border-radius:7px;height:9px;overflow:hidden;margin-top:6px}
+#publicBoard .track i{display:block;height:100%;background:var(--tone);border-radius:7px}
+#publicBoard h2{font-size:18px;margin:0}
+#publicBoard .xscroll{overflow:auto;margin-top:15px}
+#publicBoard table{width:100%;border-collapse:separate;border-spacing:0;min-width:890px;font-size:13px;display:table}
+#publicBoard thead{display:table-header-group}
+#publicBoard tr{display:table-row}
+#publicBoard td,#publicBoard th{display:table-cell;padding:12px 10px;text-align:right;white-space:nowrap;color:inherit;border-bottom:1px solid #e5eeeb;font-size:13px;letter-spacing:0;text-transform:none}
+#publicBoard thead th{background:#eff5f2;font-weight:700}
+#publicBoard thead tr:first-child th{text-align:center}
+#publicBoard .sticky{position:sticky;left:0;text-align:left;z-index:1;background:#fff;min-width:106px}
+#publicBoard .sum>*{background:#def3e9;font-weight:750}
+#publicBoard .sticky button{color:#087459;padding:0;text-decoration:underline}
+#publicBoard td:nth-child(even){font-weight:700}
+#publicBoard .pnote{padding:14px 0 28px;max-width:1150px}
+#publicBoard .warning{font-size:13px;color:#895617;margin-top:8px}
+#publicBoard .noVal{font-weight:400;color:#6d7471}
+#gate #backPublic{background:transparent;color:#0d5b4d;border:0;padding:5px}
+@media(max-width:1050px){#publicBoard .figures{grid-template-columns:1fr 1fr}#publicBoard .figures>.box:first-child{grid-column:1/-1}#publicBoard .detail{font-size:12px}#publicBoard .box{padding:15px}}
+@media(max-width:840px){#publicBoard .strip,#publicBoard .figures{grid-template-columns:1fr;gap:10px}#publicBoard h1{font-size:26px}#publicBoard .pbar .pg{gap:14px}#publicBoard .kbig{font-size:27px;margin-top:8px}#publicBoard .seg button{padding:9px 11px}#publicBoard .wordmark{font-size:16px}#publicBoard .pg{width:92%}#publicBoard .pintro{margin-top:17px}#publicBoard .seg{max-width:100%}#publicBoard .pbar .seg{width:100%}#publicBoard .pbar button{flex:1}}
+#publicBoard .pcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:18px}@media(max-width:700px){#publicBoard .pcmp{grid-template-columns:1fr}}
+</style>
+<section id="publicBoard">
+<div class="pbar"><div class="pg lineup"><div class="wordmark"><span class="sig" id="pubMark"></span><span>Monitoring Lelang<small>PNM Cabang Garut</small></span></div><div class="seg"><button aria-pressed="true" id="viewPublic">Umum</button><button id="viewAdmin">Admin</button></div></div></div>
+<div class="pg">
+<div class="lineup pintro"><div><h1 id="pubTitle">Progres lelang cabang</h1><div id="pubTime" role="status" class="sub">Memuat rekap unit…</div></div><div class="lineup"><select id="pubUnit" aria-label="Pilih unit"><option value="">Semua unit</option></select><button id="pubReload">Segarkan</button></div></div>
+<div id="pubBody"></div></div></section>
+<section hidden id="lobby"><form id="gate">
+<small>PNM &nbsp; / &nbsp; CABANG GARUT</small><h1>Admin Lelang</h1>
 <p>Masukkan PIN pribadi untuk membuka seluruh menu. Sesi terkunci setelah 10 menit tanpa aktivitas.</p>
 <label for="pinEntry">PIN akses</label><input id="pinEntry" name="pin" type="password" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="current-password" placeholder="8 angka">
-<button class="btn primary">Buka dashboard</button><p id="loginMsg" role="status"></p></form></section>
+<button class="btn primary">Buka dashboard</button><button type="button" id="backPublic">← Kembali ke Umum</button><p id="loginMsg" role="status"></p></form></section>
 <header id="top"></header><main id="main" class="wrap"></main>
 <footer class="wrap" id="foot"></footer>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
@@ -528,7 +584,7 @@ async function api(action,params={}){
 }
 function lock(){
  if(token)api('logout').catch(()=>{});
- token='';dirty=false;state=null;document.body.replaceChildren();location.reload()
+ token='';dirty=false;state=null;document.body.replaceChildren();history.replaceState(null,'',location.pathname);location.reload()
 }
 function touch(){if(!token)return;if(Date.now()>=expiry)return lock();expiry=Date.now()+600000;clearTimeout(timer);timer=setTimeout(lock,600000)}
 for(const e of ['pointerdown','keydown','wheel','touchstart'])window.addEventListener(e,touch,{passive:true});
@@ -579,12 +635,12 @@ async function pinPanel(){
 }
 function initialize(){
  document.querySelector('#gate').onsubmit=async e=>{
- e.preventDefault();const form=e.target,b=form.querySelector('button'),msg=$('#loginMsg');b.disabled=true;msg.textContent='Memeriksa akses dan memuat data…';
+ e.preventDefault();const form=e.target,b=form.querySelector('button'),msg=$('#loginMsg');$('#backPublic').disabled=true;b.disabled=true;msg.textContent='Memeriksa akses dan memuat data…';
  try{
  const x=await api('login',{pin:form.elements.pin.value});form.reset();
  validateAccounts(x.state.cs);state=x.state;me=x.me;document.body.classList.toggle('member',!me.admin);
- token=x.token;expiry=Date.now()+600000;touch();render();$('#lobby').remove();setInterval(refresh,60000)
- }catch(err){msg.textContent=err.message==='Failed to fetch'?'Server tidak terhubung. Coba lagi.':err.message;b.disabled=false}
+ token=x.token;expiry=Date.now()+600000;touch();render();$('#publicBoard').remove();$('#lobby').remove();setInterval(refresh,60000)
+ }catch(err){msg.textContent=err.message==='Failed to fetch'?'Server tidak terhubung. Coba lagi.':err.message;b.disabled=false;$('#backPublic').disabled=false}
  }
 }
 
@@ -691,7 +747,7 @@ function render(){
  const active=priority().length;
  $('#top').innerHTML=`<div class="wrap headFlex"><button class="brand" data-act="nav" data-page="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" alt=""><span>Lelang Agunan<small>PNM Cabang Garut</small></span></button>
  <nav>${navs.map(([p,k,t])=>`<button data-act="nav" data-page="${p}" ${page===p?'aria-current="page"':''}>${icon(k,18)}<span>${t}</span></button>`).join('')}</nav>
- <div class="acct"><button class="bell" aria-label="Notifikasi, ${active} prioritas" data-act="priority">${icon('bell',22)}${active?'<i></i>':''}</button><button class="link" id="signal" data-act="sync">Segarkan</button>${me.admin?'<button class="link" data-act="pins">Kelola PIN</button>':''}<button class="btn" data-act="lock">${icon('lock',15)}Kunci</button></div></div>`;
+ <div class="acct"><button class="bell" aria-label="Notifikasi, ${active} prioritas" data-act="priority">${icon('bell',22)}${active?'<i></i>':''}</button><button class="link" id="signal" data-act="sync">Segarkan</button>${me.admin?'<button class="link" data-act="pins">Kelola PIN</button>':''}<button class="btn" title="Kunci dan kembali ke Umum" data-act="lock">${icon('lock',15)}Kunci</button></div></div>`;
  $('#foot').innerHTML=`<span>${icon('lock',15)} ${temporary?'Penyimpanan tidak tersedia. Data hilang saat dimuat ulang.':privateFile?'Internal · Google Sheets dan Drive':'Simulasi · Data hanya di browser ini'}</span><button data-act="info" class="link">Tentang dashboard</button>`;
  if(temporary)$('#top').insertAdjacentHTML('beforeend','<div class="storeWarning">Mode sementara. Perubahan akan hilang saat halaman ditutup. Unduh hasil sebelum keluar.</div>');if(page==='home')home();else if(page==='units')unitsView();else if(page==='validation')validationView();else if(page==='form')formView();else if(page==='docs')docsView();else historyView();
 }
@@ -1630,5 +1686,77 @@ function downloadReport(pairs){
 }
 
 ;
+let overview=null,scopeUnit='',series='ALL',measure=0,pendingOverview=false;
+const groupTitle={ALL:'Gabungan',WO:'WO',NPL:'NPL'},graphColors=['#68839c','#ce8615','#138369','#ae6255','#8766aa'];
+const pubSum=(list,t,k)=>list.reduce((a,u)=>a.map((n,i)=>n+(u[t][k]?.[i]||0)),[0,0,0]);
+const pubOS=([n,os,missing])=>n>0&&n===missing?'—':money(os)+(missing?' *':'');
+const pubNoa=r=>countStr(r[0])+' NOA';
+const both=r=>pubNoa(r)+' · '+pubOS(r);
+function pubDraw(){
+ if(!overview)return;
+ const list=overview.units.filter(u=>!scopeUnit||scopeUnit===u.name);
+ const valOf=(k,t=series)=>pubSum(list,t,k);
+ $('#pubTitle').textContent=scopeUnit?'Progres unit '+scopeUnit:'Progres lelang cabang';
+ const makeBtn=(k,label,selected,attr)=>`<button data-${attr}="${k}" aria-pressed="${selected===k}">${label}</button>`;
+ const cards=[['total','Total portofolio','#abedcc'],['s1','Sedang proses lelang','#da9022'],['s2','Sudah selesai lelang','#148769']].map(([k,label,tone])=>{
+ const r=valOf(k);
+ return `<div class="box"><div class="plabel"><i class="dot" style="--tone:${tone}"></i>${label}</div><div class="kbig">${countStr(r[0])} <small>NOA</small></div><strong>${pubOS(r)}</strong><div class="breaks">${['WO','NPL'].map(t=>`<div class="detail"><b>${t}</b><span>${both(valOf(k,t))}</span></div>`).join('')}</div></div>`
+ }).join('');
+ function chart(title,rows,denom){
+ const base=valOf(denom)[measure];
+ return `<div class="box"><h2>${title}</h2><div class="sub">${groupTitle[series]} · ${both(valOf(denom))}</div>${rows.map(([key,label,color])=>{
+ let r=valOf(key),pct=base?100*r[measure]/base:0;
+ return `<div class="pplot"><div class="detail"><span>${esc(label)}</span><b>${base&&!(measure&&r[0]&&r[0]===r[2])?pct.toLocaleString('id-ID',{maximumFractionDigits:1})+'%':'—'}</b></div><div class="track"><i style="--tone:${color};width:${pct}%"></i></div><div class="sub">${both(r)}</div></div>`
+ }).join('')||'<p class="pplot sub">Belum ada rekening pada tahap ini.</p>'}</div>`
+ }
+ const all=['Belum lelang','Sedang proses','Selesai lelang','Tidak bisa lelang','Status WO dan NPL berbeda'].map((v,i)=>['s'+i,v,graphColors[i]]).filter(([k])=>k!=='s4'||valOf(k)[0]);
+ const processRows=[...catalog.map(t=>t.name),'Posisi belum tercatat'].map((v,i)=>['p'+i,v,'#ce8615']).filter(([k])=>valOf(k)[0]);
+ const ends=['Terjual','TAP · Tidak ada penawaran','Batal','Hasil belum tercatat'].map((v,i)=>['r'+i,v,['#138369','#ce8615','#ae6255','#68839c'][i]]);
+ const compare=['WO','NPL'].map((t,i)=>{
+ const items=['total','s1','s2'].map(k=>valOf(k,t));
+ return `<div><h2>${t}</h2>${items.map((r,j)=>{
+ const base=Math.max(...['WO','NPL'].map(z=>valOf(['total','s1','s2'][j],z)[measure]));
+ return `<div class="pplot"><div class="detail"><span>${['Portofolio','Sedang proses','Selesai lelang'][j]}</span><b>${measure?pubOS(r):pubNoa(r)}</b></div><div class="track"><i style="--tone:${i?'#4269ac':'#138369'};width:${base?100*r[measure]/base:0}%"></i></div></div>`
+ }).join('')}</div>`
+ }).join('');
+ const axes=[['total','Portofolio'],['s1','Sedang proses'],['s2','Selesai lelang']];
+ function tableRow(units,title,total){
+ return `<tr class="${total?'sum':''}"><th class="sticky">${total?title:'<button data-unit="'+esc(title)+'">'+esc(title)+'</button>'}</th>${axes.map(([k])=>{const r=pubSum(units,series,k);return '<td>'+countStr(r[0])+'</td><td>'+pubOS(r)+'</td>'}).join('')}</tr>`
+ }
+ $('#pubBody').innerHTML=`<div class="lineup"><div class="seg">${Object.entries(groupTitle).map(([k,v])=>makeBtn(k,v,series,'portfolio')).join('')}</div><div class="seg" aria-label="Ukuran grafik">${[0,1].map(i=>makeBtn(i,i?'OS':'NOA',measure,'metric')).join('')}</div></div>
+ <div class="strip">${cards}</div>
+ <div class="box"><div class="lineup"><h2>Rekap per unit · ${groupTitle[series]}</h2><span class="sub">Pilih kode unit untuk melihat rincian proses dan hasil.</span></div>
+ <div class="xscroll"><table><thead><tr><th rowspan="2" class="sticky">Unit</th>${axes.map(a=>'<th colspan="2">'+a[1]+'</th>').join('')}</tr><tr>${'<th>NOA</th><th>OS (Rp)</th>'.repeat(3)}</tr></thead><tbody>${list.map(u=>tableRow([u],u.name,false)).join('')}${tableRow(overview.units,'Total cabang',true)}</tbody></table></div>
+ <p class="sub" style="margin-top:12px">Total cabang mencakup ${overview.units.length} unit. Tanda * berarti sebagian OS belum tersedia. Tanda — berarti nilai belum tersedia.</p></div>
+ <div class="figures">${chart('Keseluruhan',all,'total')}${chart('Rincian proses',processRows,'s1')}${chart('Kategori selesai',ends,'s2')}</div>
+ <div class="box"><h2>Perbandingan WO dan NPL</h2><p class="sub">Panjang batang membandingkan ${measure?'OS':'NOA'} WO dan NPL pada baris yang sama.</p><div class="pcmp">${compare}</div></div><div class="sub pnote">Grafik menunjukkan proporsi ${measure?'OS yang tersedia':'NOA'} di masing-masing kelompok. Gabungan menghitung satu rekening sekali. Jika OS atau status WO dan NPL berbeda, angka yang berbeda menunggu validasi acuan. Status selesai mengikuti status sudah lelang. Kategori hasil mengikuti catatan putaran berjalan.</div>`;
+}
+async function pubLoad(){
+ if(pendingOverview||$('#publicBoard').hidden)return;pendingOverview=true;
+ $('#pubReload').disabled=true;$('#pubTime').textContent='Memuat rekap unit…';
+ try{
+ const data=await api('summary');if(!data.units?.length)throw Error();
+ if(!$('#publicBoard'))return;
+ const fresh=!overview||data.at!==overview.at;overview=data;
+ if(!data.units.some(u=>u.name===scopeUnit))scopeUnit='';
+ if(fresh){$('#pubUnit').innerHTML='<option value="">Semua unit</option>'+data.units.map(u=>'<option>'+esc(u.name)+'</option>').join('');$('#pubUnit').value=scopeUnit;pubDraw()}
+ $('#pubTime').textContent='Data per '+new Date(data.at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB';
+ }catch(e){if($('#pubTime'))$('#pubTime').textContent=(overview?'Menampilkan data terakhir. ':'')+'Rekap belum bisa dimuat. Tekan Segarkan.'}
+ finally{pendingOverview=false;if($('#pubReload'))$('#pubReload').disabled=false}
+}
+function startPublic(){
+ const lobby=$('#lobby'),pub=$('#publicBoard');
+ $('#pubMark').innerHTML=icon('chart',25);$('#viewAdmin').innerHTML=icon('lock',16)+' Admin';
+ function changeMode(admin){pub.hidden=admin;lobby.hidden=!admin;window.scrollTo(0,0);if(admin){$('#pinEntry').focus()}else{$('#gate').reset();$('#loginMsg').textContent='';pubLoad()}}
+ $('#viewAdmin').onclick=()=>changeMode(true);$('#backPublic').onclick=()=>changeMode(false);
+ $('#pubUnit').onchange=e=>{scopeUnit=e.target.value;pubDraw()};
+ $('#pubReload').onclick=pubLoad;
+ $('#viewPublic').onclick=()=>{scopeUnit='';series='ALL';measure=0;$('#pubUnit').value='';pubDraw()};
+ pub.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset;
+ if(a.portfolio)series=a.portfolio;else if(a.metric!=null)measure=Number(a.metric);else if(a.unit){scopeUnit=a.unit;$('#pubUnit').value=scopeUnit;window.scrollTo(0,0)}else return;pubDraw()};
+ changeMode(location.hash==='#admin');const id=setInterval(()=>{if(!$('#publicBoard'))clearInterval(id);else if(!document.hidden&&!pub.hidden)pubLoad()},60000);
+}
+startPublic();
+
 initialize();
 </script></body></html>
