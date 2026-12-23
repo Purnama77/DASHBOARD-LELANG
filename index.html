@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#093f36">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TyB+qyAzAjtZYQvmWcyqbiOXSPDhmYL36W3tU8/ofPA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ikmN8YTPDdQHBbdrENLKbSoefyp1ECa4DMozsZbIglY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
 
 <style>
@@ -347,12 +347,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #gate h1{font-size:30px;letter-spacing:-1.1px;color:#123e35;margin:12px 0}
 #gate p,#gate label{font-size:14px;line-height:1.55;color:#47615a}
 #gate label{display:block;font-weight:bold;margin:22px 0 8px}
-#gate input{padding:15px;font-size:20px;letter-spacing:5px;text-align:center}
+#gate input{padding:15px;font-size:16px;text-align:left}
 #gate button{width:100%;padding:15px;margin:14px 0 4px;height:auto;justify-content:center}
 #loginMsg{min-height:21px;margin:8px 0 0;text-align:center}
 .pinrow{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:14px 0;flex-wrap:wrap}
 .pinrow input{flex:1;min-width:120px;padding:10px}
-#pinerr{color:#992a31}
+#pinerr{color:#992a31;position:sticky;bottom:0;background:white}
+.pwForm{display:grid;gap:12px;margin:12px 0}.pwForm input{padding:11px;margin-top:4px;font-size:16px}.pwhelp{margin:12px 0 18px;color:#49675f;font-size:14px}#modal details summary{cursor:pointer;color:#08765c;font-weight:650;margin:14px 0}
 .member :is([data-act=new],[data-act=data],[data-act=editAccount],[data-act=chooseBasis],[data-act=editUnit],[data-act=reviewNext]){display:none!important}
 #top .acct{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #top .acct .link{font-size:12px;color:inherit}
@@ -440,8 +441,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="pubBody"></div></div></section>
 <section hidden id="lobby"><form id="gate">
 <small>PNM &nbsp; / &nbsp; CABANG GARUT</small><h1>Admin Lelang</h1>
-<p>Masukkan PIN pribadi untuk membuka seluruh menu. Sesi terkunci setelah 10 menit tanpa aktivitas.</p>
-<label for="pinEntry">PIN akses</label><input id="pinEntry" name="pin" type="password" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="current-password" placeholder="8 angka">
+<p>Masukkan password admin untuk membuka seluruh menu. Sesi terkunci setelah 10 menit tanpa aktivitas.</p>
+<label for="pinEntry">Password admin</label><input id="pinEntry" name="password" type="password" required maxlength="128" autocomplete="current-password" placeholder="Password admin">
 <button class="btn primary">Buka dashboard</button><button type="button" id="backPublic">← Kembali ke Umum</button><p id="loginMsg" role="status"></p></form></section>
 <header id="top"></header><main id="main" class="wrap"></main>
 <footer class="wrap" id="foot"></footer>
@@ -646,22 +647,26 @@ async function refresh(force=false){
 }
 async function pinPanel(){
  try{
- const {users}=await api('users');
- dialog('Kelola PIN',`<p>Gunakan PIN unik 8 angka untuk setiap petugas.</p>
- ${users.map(u=>`<div class="pinrow"><b>${esc(u.name)}</b><button class="btn" data-revoke="${esc(u.id)}">Cabut akses</button></div>`).join('')}
- <form id="addUser" class="pinrow"><input name="person" placeholder="Nama petugas" maxlength="60" required><input type="password" name="code" autocomplete="new-password" placeholder="PIN baru" inputmode="numeric" pattern="[0-9]{8}" required><button class="btn primary">Tambah</button></form>
- <hr><form id="rotate" class="pinrow"><label>Ganti PIN admin<input type="password" name="code" autocomplete="new-password" placeholder="8 angka baru" inputmode="numeric" pattern="[0-9]{8}" required></label><button class="btn primary">Ganti dan kunci</button></form><p id="pinerr" role="alert"></p>`);
- const manage=async p=>{try{await api('manage',p);if(p.mode==='rotate')lock();else pinPanel()}catch(e){$('#pinerr').textContent=e.message}};
- $('#addUser').onsubmit=e=>{e.preventDefault();manage({mode:'add',name:e.target.person.value.trim(),pin:e.target.code.value})};
- $('#rotate').onsubmit=e=>{e.preventDefault();manage({mode:'rotate',pin:e.target.code.value})};
- $$('[data-revoke]').forEach(b=>b.onclick=()=>{if(confirm('Cabut akses petugas ini?'))manage({mode:'remove',id:b.dataset.revoke})})
+ const {users,owner}=await api('users');
+ const input=(name,label)=>`<label>${label}<input type="password" name="${name}" autocomplete="new-password" minlength="15" maxlength="128" required></label>`;
+ const fields=input('code','Password baru')+input('repeat','Ulangi password');
+ dialog('Kelola Akses',`<p>Masuk sebagai <b>${esc(me.name)}</b> · ${owner?'Admin utama':'Admin'}</p>
+ <p class="pwhelp">Gunakan 15–128 karakter dengan setidaknya satu huruf. Angka, spasi, dan simbol diperbolehkan. Huruf besar dan kecil dibedakan.</p>
+ ${owner?'<h3>Admin tambahan</h3>'+(users.map(u=>`<div class="pinrow"><b>${esc(u.name)}</b><button class="btn" data-revoke="${esc(u.id)}">Cabut akses</button></div>`).join('')||'<p>Belum ada admin tambahan.</p>')+
+ `<details><summary>Tambah admin</summary><form id="addUser" class="pwForm"><label>Nama admin<input name="person" autocomplete="off" maxlength="60" required></label>${fields}<p>Admin dapat mengakses data nasabah dan memperbarui progres lelang.</p><button class="btn primary">Tambah admin</button></form></details>`:''}
+ <hr><h3>Ganti password saya</h3><form id="rotate" class="pwForm"><label>Password saat ini<input name="current" type="password" autocomplete="current-password" required></label>${fields}<button class="btn primary">Ganti dan kunci</button></form><p id="pinerr" role="alert"></p>`);
+ const manage=async p=>{const err=$('#pinerr');err.textContent='Menyimpan…';const controls=$$('#modal button');controls.forEach(b=>b.disabled=true);try{await api('manage',p);if(p.mode==='rotate')lock();else await pinPanel()}catch(e){err.textContent=e.message}finally{controls.forEach(b=>b.disabled=false)}};
+ $$('.pwForm').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.elements;if(v.code.value!==v.repeat.value){$('#pinerr').textContent='Kedua password baru harus sama.';v.repeat.focus();return}
+ if(f.id==='rotate')manage({mode:'rotate',password:v.code.value,current:v.current.value});
+ else if(confirm('Berikan akses admin kepada '+v.person.value.trim()+'?'))manage({mode:'add',name:v.person.value.trim(),password:v.code.value})});
+ $$('[data-revoke]').forEach(b=>b.onclick=()=>{if(confirm('Cabut akses admin ini?'))manage({mode:'remove',id:b.dataset.revoke})})
  }catch(e){toast(e.message,true)}
 }
 function initialize(){
  document.querySelector('#gate').onsubmit=async e=>{
  e.preventDefault();const form=e.target,b=form.querySelector('button'),msg=$('#loginMsg');$('#backPublic').disabled=true;b.disabled=true;msg.textContent='Memeriksa akses dan memuat data…';
  try{
- const x=await api('login',{pin:form.elements.pin.value});form.reset();
+ const x=await api('login',{password:form.elements.password.value});form.reset();
  validateAccounts(x.state.cs);state=x.state;me=x.me;document.body.classList.toggle('member',!me.admin);
  token=x.token;expiry=Date.now()+600000;touch();render();$('#publicBoard').remove();$('#lobby').remove();setInterval(refresh,60000)
  }catch(err){msg.textContent=err.message==='Failed to fetch'?'Server tidak terhubung. Coba lagi.':err.message;b.disabled=false;$('#backPublic').disabled=false}
@@ -771,7 +776,7 @@ function render(){
  const active=priority().length;
  $('#top').innerHTML=`<div class="wrap headFlex"><button class="brand" data-act="nav" data-page="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" alt=""><span>Lelang Agunan<small>PNM Cabang Garut</small></span></button>
  <nav>${navs.map(([p,k,t])=>`<button data-act="nav" data-page="${p}" ${page===p?'aria-current="page"':''}>${icon(k,18)}<span>${t}</span></button>`).join('')}</nav>
- <div class="acct"><button class="bell" aria-label="Notifikasi, ${active} prioritas" data-act="priority">${icon('bell',22)}${active?'<i></i>':''}</button><button class="link" id="signal" data-act="sync">Segarkan</button>${me.admin?'<button class="link" data-act="pins">Kelola PIN</button>':''}<button class="btn" title="Kunci dan kembali ke Umum" data-act="lock">${icon('lock',15)}Kunci</button></div></div>`;
+ <div class="acct"><button class="bell" aria-label="Notifikasi, ${active} prioritas" data-act="priority">${icon('bell',22)}${active?'<i></i>':''}</button><button class="link" id="signal" data-act="sync">Segarkan</button>${me.admin?'<button class="link" data-act="pins">Kelola Akses</button>':''}<button class="btn" title="Kunci dan kembali ke Umum" data-act="lock">${icon('lock',15)}Kunci</button></div></div>`;
  $('#foot').innerHTML=`<span>${icon('lock',15)} ${temporary?'Penyimpanan tidak tersedia. Data hilang saat dimuat ulang.':privateFile?'Internal · Google Sheets dan Drive':'Simulasi · Data hanya di browser ini'}</span><button data-act="info" class="link">Tentang dashboard</button>`;
  if(temporary)$('#top').insertAdjacentHTML('beforeend','<div class="storeWarning">Mode sementara. Perubahan akan hilang saat halaman ditutup. Unduh hasil sebelum keluar.</div>');if(page==='home')home();else if(page==='units')unitsView();else if(page==='validation')validationView();else if(page==='form')formView();else if(page==='docs')docsView();else historyView();
 }
