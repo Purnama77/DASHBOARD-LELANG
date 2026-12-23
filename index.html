@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#093f36">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kyiRgDBo6jWquCIH70FvqM0CvomJ8FSzKov4PWeBaWo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z9nT+9OvyPyexyGEShiS5eoyw85OFr/X3Y1GJ3X0VSw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'"><title>WO &amp; NPL • Monitoring Lelang Agunan • PNM Cabang Garut</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
 
 <style>
@@ -435,6 +435,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:1000px){#adminRings .strip{grid-template-columns:1fr}}
 </style>
 <style>
+#top .operatorBar{background:#eaf5ee;color:#134c40;border-bottom:1px solid #cde4d8}
+#top .operatorInner,#top .operatorIdentity,#top .pullData{display:flex;align-items:center;gap:10px}
+#top .operatorInner{justify-content:space-between;padding-block:8px}
+#top .operatorIdentity{font-size:14px;min-width:0;overflow-wrap:anywhere}
+#top .operatorIdentity small{display:block;font-size:11px;color:#42695e;line-height:1.4}
+#top .operatorIdentity svg{flex:none}
+#top .pullData{border-radius:10px;background:#08634f;color:white;padding:9px 14px;font-weight:700;font-size:14px;white-space:nowrap;min-height:40px}
+#top .pullData:hover{background:#064c40}
+#top .pullData:disabled{opacity:.65}
+#top .pullArea{display:flex;align-items:center;gap:12px;font-size:12px;color:#42695e}
+@media(max-width:680px){#top .pullArea small{display:none}#top .pullData{padding-inline:10px;gap:6px}#top .operatorIdentity{gap:6px;font-size:13px}}
 .portalTools,.portalReturn{display:flex;align-items:center;gap:12px}
 .portalTools{flex-wrap:wrap}
 #publicBoard .portalReturn,#top .portalReturn,#gate .portalReturn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;min-height:40px;border:1px solid #ffffff66;border-radius:11px;color:white;background:#ffffff0d;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;text-decoration:none}
@@ -636,7 +647,9 @@ async function writeState(next,files=[]){
   attachments.push({id:f.id,name:f.name,data});
  }
  const result=await api('save',{rev:state.rev,c,log,attachments});
- next.rev=result.rev;log.by=me.name;state=next
+ next.rev=result.rev;log.by=result.by||me.name;log.uid=me.id;
+ if(result.savedAt){log.savedAt=result.savedAt;log.date=result.savedAt.slice(0,10);log.time=result.savedAt.slice(11,19)}
+ state=next
 }
 async function getBlob(id){
  const {data}=await api('file',{id});
@@ -789,6 +802,10 @@ function render(){
  $('#top').innerHTML=`<div class="wrap headFlex"><button class="brand" data-act="nav" data-page="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjYjVmMWNjIi8+CjxnIGZpbGw9IiMwOTQzMzgiPjxyZWN0IHg9IjciIHk9IjMyIiB3aWR0aD0iMjIiIGhlaWdodD0iMy41IiByeD0iMS43NSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCwxNikgcm90YXRlKC00NikiPgo8cmVjdCB4PSItNiIgeT0iLTciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNCIgcng9IjEiLz4KPHJlY3QgeD0iLTEwLjYiIHk9Ii04LjUiIHdpZHRoPSIzLjUiIGhlaWdodD0iMTciIHJ4PSIxLjYiLz4KPHJlY3QgeD0iNy4xIiB5PSItOC41IiB3aWR0aD0iMy41IiBoZWlnaHQ9IjE3IiByeD0iMS42Ii8+CjxyZWN0IHg9Ii0yLjIiIHk9IjQiIHdpZHRoPSI0LjQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+CjwvZz48L2c+Cjwvc3ZnPgo=" alt=""><span>Lelang Agunan<small>PNM Cabang Garut</small></span></button>
  <nav>${navs.map(([p,k,t])=>`<button data-act="nav" data-page="${p}" ${page===p?'aria-current="page"':''}>${icon(k,18)}<span>${t}</span></button>`).join('')}</nav>
  <div class="acct"><button type="button" class="portalReturn" data-act="portal" title="Kunci sesi dan kembali ke Menu Utama"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Menu Utama</button><button class="bell" aria-label="Notifikasi, ${active} prioritas" data-act="priority">${icon('bell',22)}${active?'<i></i>':''}</button><button class="link" id="signal" data-act="sync">Segarkan</button>${me.admin?'<button class="link" data-act="pins">Kelola Akses</button>':''}<button class="btn" title="Kunci dan kembali ke Umum" data-act="lock">${icon('lock',15)}Kunci</button></div></div>`;
+ $('#top').insertAdjacentHTML('beforeend',`<div class="operatorBar"><div class="wrap operatorInner">
+ <div class="operatorIdentity">${icon('user',19)}<span><small>${me.admin?'Admin aktif':'Petugas aktif'}</small><strong>${esc(me.name)}</strong></span></div>
+ ${me.admin&&page==='home'?'<div class="pullArea"><small>Excel · Seluruh rekening cabang</small><button type="button" class="pullData" title="Unduh Excel seluruh rekening WO dan NPL" data-act="pullAdmin">'+icon('download',17)+'Tarik Data</button></div>':''}
+ </div></div>`);
  $('#foot').innerHTML=`<span>${icon('lock',15)} ${temporary?'Penyimpanan tidak tersedia. Data hilang saat dimuat ulang.':privateFile?'Internal · Google Sheets dan Drive':'Simulasi · Data hanya di browser ini'}</span><button data-act="info" class="link">Tentang dashboard</button>`;
  if(temporary)$('#top').insertAdjacentHTML('beforeend','<div class="storeWarning">Mode sementara. Perubahan akan hilang saat halaman ditutup. Unduh hasil sebelum keluar.</div>');if(page==='home')home();else if(page==='units')unitsView();else if(page==='validation')validationView();else if(page==='form')formView();else if(page==='docs')docsView();else historyView();
 }
@@ -854,7 +871,7 @@ function accountButton(c){return (c.accountNo?'No. Rekening '+esc(accountShort(c
 function newCase(){
  dialog('Tambah Nasabah',`<form id="newCase"><p>${privateFile?'Cek nomor rekening sebelum menambah nasabah.':'Gunakan data dan nomor rekening fiktif untuk simulasi.'}</p>
  <div class="field"><label for="name">Nama nasabah</label><input id="name" required maxlength="75" placeholder="Nama lengkap" autocomplete="off"></div>
- ${accountField()}${balanceFields()}${suggInput("pcr","")}
+ ${accountField()}${balanceFields()}${suggInput("pcr","")}${suggInput("kecamatan","")}
  <div class="field"><label for="newunit">Unit</label><input id="newunit" list="units" value="${esc(page==='home'?unit:'')}" maxlength="45" required placeholder="Pilih atau ketik unit" autocomplete="off"><datalist id="units">${sortedUnits(state.cs).map(u=>opt(u,u)).join('')}</datalist></div>
  <div class="field"><label for="registered">Tanggal mulai proses lelang</label><input id="registered" type="date" value="${nowDay()}" min="1900-01-01" max="${nowDay()}" required></div>
  <div class="field"><label for="asset">Objek agunan</label><select id="asset">${['SHM','AJB','Rumah tinggal','Tanah dan bangunan','Tanah kosong','Ruko','Lainnya'].map(s=>opt(s,s)).join('')}</select></div>
@@ -863,7 +880,7 @@ function newCase(){
  $('#newCase').onsubmit=async e=>{
   e.preventDefault();if(working)return;
   const accountNo=check();if(!accountNo)return;
-  const c={sources:[{type:$('#clientType').value,os:readOS($('#osVal').value),pcr:$('#meta_pcr').value.trim(),status:0}],accountNo,enteredNo:$('#accountNo').value.trim().toUpperCase(),id:'LG-'+String(state.cs.length+1).padStart(3,'0'),name:$('#name').value.trim(),unit:canonicalUnit($('#newunit').value),asset:$('#asset').value,round:1,items:{},created:$('#registered').value};
+  const c={sources:[{type:$('#clientType').value,os:readOS($('#osVal').value),pcr:$('#meta_pcr').value.trim(),kecamatan:$('#meta_kecamatan').value.trim(),status:0}],accountNo,enteredNo:$('#accountNo').value.trim().toUpperCase(),id:'LG-'+String(state.cs.length+1).padStart(3,'0'),name:$('#name').value.trim(),unit:canonicalUnit($('#newunit').value),asset:$('#asset').value,round:1,items:{},created:$('#registered').value};
   if(!c.name||!c.unit){const el=!c.name?$('#name'):$('#newunit');el.setCustomValidity('Isi tanpa spasi kosong.');el.reportValidity();el.oninput=()=>el.setCustomValidity('');return}
   working=true;
   try{
@@ -876,7 +893,7 @@ function formView(){
  const c=getC(),d=details(c),t=d.list.find(x=>x.id===tid),v=val(c,tid),due=deadline(c,t);
  const statOptions=statuses.map((s,i)=>[s,i]).filter(([s,i])=>i!==5||!['ht','renvoi','jadwal','hasil','recovery','ulang','batal','lunas','dana','akhir','revisi'].includes(tid));
  const sNum=t.s;
- $('#main').innerHTML=titleRow('Formulir Progres','Pemenuhan dokumen dan pencatatan proses lelang',addButton)+`
+ $('#main').innerHTML=titleRow('Formulir Progres',lastUpdateLine(c),addButton)+`
  <section class="card caseBar">
  <div class="caseIdentity"><button class="changeCase" data-act="pick" title="Ganti nasabah">${profile(c,c.id+' · '+c.unit)}${icon('down',20)}</button>
  <button type="button" id="accountButton" data-act="editAccount" class="link">${accountButton(c)}</button></div>
@@ -1067,13 +1084,13 @@ function docsView(){
 }
 function historyView(){
  $('#main').innerHTML=titleRow('Riwayat Progres','Catatan perubahan status, putaran lelang, dan unggahan oleh admin.')+`
- <section class="card dataCard"><div class="tools"><h2>Aktivitas</h2>${viewFilters(histQuery,histFilter,'Cari nama atau aktivitas')}</div><div class="activeFilter" id="listStats"></div><div id="list"></div></section>`;
+ <section class="card dataCard"><div class="tools"><h2>Aktivitas</h2>${viewFilters(histQuery,histFilter,'Cari nasabah, admin, atau aktivitas')}</div><div class="activeFilter" id="listStats"></div><div id="list"></div></section>`;
  function list(){
-  const logs=state.history.filter(h=>(!histFilter||h.cid===histFilter)&&match([getC(h.cid).name,byId[h.tid]?.name,h.note,h.choice,h.blocker,h.follow].join(' '),histQuery));
+  const logs=state.history.filter(h=>(!histFilter||h.cid===histFilter)&&match([getC(h.cid).name,byId[h.tid]?.name,h.note,h.choice,h.blocker,h.follow,h.by].join(' '),histQuery));
   fileTotals(logs.map(h=>h.cid),histFilter);$('#list').innerHTML=logs.map(h=>{
     const c=getC(h.cid),t=byId[h.tid],old=t&&t.s>=2&&c.round!==h.round;
-    return `<div class="listRow hist"><div class="fileIcon">${icon(h.sample?'history':h.tid?'edit':'user',21)}</div><div class="listBody"><b>${esc(c.name)} · ${t?t.name:h.basis?'Validasi rekening':h.meta?'Data lelang':h.accountEdit?'No. Rekening':'Nasabah baru'}</b><small>${accountSummary(c)} · ${fmt(h.date)}${h.time?' · '+h.time+' WIB':''} · Putaran ${h.round}${h.sample?' · Contoh':' · Admin'}${h.choice?' · '+esc(h.choice):''}${h.amount?' · '+rup(h.amount):''}${h.price?' · Harga terjual '+rup(h.price):''}${h.schedule?' · Jadwal '+fmt(h.schedule):''}</small>
-    ${h.by?'<p>Petugas · '+esc(h.by)+'</p>':''}${h.blocker?'<p>Hambatan · '+esc(h.blocker)+'</p>':''}${h.note?'<p>'+esc(h.note)+'</p>':''}${h.follow?'<p>Tindak lanjut · '+esc(h.follow)+'</p>':''}
+    return `<div class="listRow hist"><div class="fileIcon">${icon(h.sample?'history':h.tid?'edit':'user',21)}</div><div class="listBody"><b>${esc(c.name)} · ${t?t.name:h.basis?'Validasi rekening':h.meta?'Data lelang':h.accountEdit?'No. Rekening':'Nasabah baru'}</b><small>${accountSummary(c)} · ${fmt(h.date)}${h.time?' · '+h.time+' WIB':''} · Putaran ${h.round}${h.sample?' · Contoh':' · Admin: '+esc(updateAuthor(h))}${h.choice?' · '+esc(h.choice):''}${h.amount?' · '+rup(h.amount):''}${h.price?' · Harga terjual '+rup(h.price):''}${h.schedule?' · Jadwal '+fmt(h.schedule):''}</small>
+    ${h.blocker?'<p>Hambatan · '+esc(h.blocker)+'</p>':''}${h.note?'<p>'+esc(h.note)+'</p>':''}${h.follow?'<p>Tindak lanjut · '+esc(h.follow)+'</p>':''}
     ${h.files.map(f=>`<button class="link attach" data-act="download" data-key="${f.id}">${icon('download',15)}${esc(f.name)}</button>`).join('')}</div>
     ${h.tid?badge(statuses[h.status]):''}
     ${old?'':`<button class="iconBtn edit" title="Lihat poin ${esc(c.name)}" aria-label="Lihat poin ${esc(c.name)}" data-act="form" data-cid="${c.id}" data-key="${h.tid||''}">${icon('edit')}</button>`}</div>`
@@ -1085,6 +1102,7 @@ document.addEventListener('click',e=>{
  const target=e.target.closest('[data-act]');if(!target||working)return;
  const {act,page:p,cid:id,key,index}=target.dataset;
  if(act==='sync')return guard(()=>refresh(true));
+ if(act==='pullAdmin')return pullAdmin(target);
  if(act==='portal')return guard(()=>lock('https://script.google.com/macros/s/AKfycbx8RrhRuQdYw6srA_wKyRO0FtRT2hzQ9D8jVHWC-2zW8p2Wo8jyIR9oMg7dJTgKfYyieA/exec'));
  if(act==='lock')return lock();
  if(act==='pins')return pinPanel();
@@ -1188,7 +1206,7 @@ function current(c,type=''){
  if(type)return c.sources.find(a=>a.type===type);
  if(!openChoice(c))return c.sources.find(a=>a.type===c.selected)||c.sources[0];
  const [a,b]=c.sources,x={type:'WO / NPL',row:'',disputed:a.os!==b.os,os:a.os===b.os?a.os:null,status:a.status===b.status?a.status:4};
- for(const k of ['pcr','renvoi','reason','pos','docs','location','product','sht'])x[k]=(a[k]||'')===(b[k]||'')?a[k]||'':'Berbeda';
+ for(const k of ['pcr','renvoi','reason','pos','docs','location','product','sht','kecamatan'])x[k]=(a[k]||'')===(b[k]||'')?a[k]||'':'Berbeda';
  return x;
 }
 function accountSummary(c){const x=current(c);return x.type+' · '+(x.disputed?'OS berbeda':money(x.os))}
@@ -1406,7 +1424,7 @@ function wireBalance(){
  const test=()=>{input.setCustomValidity(input.value&&readOS(input.value)==null?'Gunakan angka rupiah, titik untuk ribuan dan koma untuk desimal.':'')};
  input.oninput=test;input.onblur=()=>{test();const n=readOS(input.value);if(n!=null)input.value=moneyText(n)}
 }
-const fieldLabel={pcr:'PCR',location:'Posisi jaminan',renvoi:'Renvoi persero',sht:'Jenis SHT',product:'Tipe produk',pos:'Posisi proses',docs:'Berkas yang sedang dilengkapi',reason:'Alasan tidak bisa lelang'};
+const fieldLabel={pcr:'PCR',kecamatan:'Kecamatan',location:'Posisi jaminan',renvoi:'Renvoi persero',sht:'Jenis SHT',product:'Tipe produk',pos:'Posisi proses',docs:'Berkas yang sedang dilengkapi',reason:'Alasan tidak bisa lelang'};
 function suggInput(k,v,extra=[]){
  const id='meta_'+k,items=choices(state.cs.flatMap(c=>c.sources.map(s=>s[k])).filter(Boolean).concat(extra));
  return editField(id,fieldLabel[k],v,'list="list_'+k+'" placeholder="Pilih atau ketik"')+'<datalist id="list_'+k+'">'+items.map(s=>opt(s,s)).join('')+'</datalist>'
@@ -1418,7 +1436,7 @@ function sourceFields(x,c){
  <div id="metaReason">${suggInput('reason',x.reason,['Jaminan bukan SHM','Lunas','Lainnya'])}</div>
  ${suggInput('docs',x.docs,catalog.filter(t=>t.s===1).map(t=>t.name))}
  <div class="pair">${suggInput('renvoi',x.renvoi,['SUDAH','BELUM','PROSES'])}${suggInput('sht',x.sht,['MANUAL','ELEKTRONIK'])}
- ${suggInput('location',x.location)}${editField('meta_asset','Agunan',c.asset)}${suggInput('product',x.product)}
+ ${suggInput('kecamatan',x.kecamatan||'')}${suggInput('location',x.location)}${editField('meta_asset','Agunan',c.asset)}${suggInput('product',x.product)}
  <div class="field"><label for="startDate">Tanggal mulai (jika ada)</label><input type="date" id="startDate" max="${nowDay()}" value="${esc(c.created)}"></div></div>`
 }
 function dataDialog(c){
@@ -1466,7 +1484,7 @@ function dataDialog(c){
 }
 function bookBar(c,compact=false){
  const x=current(c),dual=openChoice(c);
- const fields=[['PCR',x.pcr],['Renvoi',x.renvoi],['SHT',x.sht],['Posisi jaminan',x.location],['Produk',x.product],['Berkas',x.docs]].filter(a=>a[1]);
+ const fields=[['Kecamatan',x.kecamatan],['PCR',x.pcr],['Renvoi',x.renvoi],['SHT',x.sht],['Posisi jaminan',x.location],['Produk',x.product],['Berkas',x.docs]].filter(a=>a[1]);
  return `<div class="bookBar ${compact?'compact':'card'}"><div class="bookRow">
  <div><small>${x.type} · ${balanceName(x.type)}${x.row?' · Baris '+x.row:''}</small><b>${x.disputed?'OS berbeda':money(x.os)}</b></div>
  <div>${statusBadge(x)}</div><strong>${esc(dual?'Periksa data kedua sheet':x.reason||x.pos||outcome(c)||(x.status===2?'Hasil belum diisi':x.status===1?'Posisi belum diisi':''))}</strong>
@@ -1659,6 +1677,77 @@ function validationAction(act,id,key,target){
 ;
 'use strict';
 // A single offline worksheet. Account numbers use inline text cells, amounts use numeric cells.
+function updateAuthor(log){
+ return !log?'Belum ada pembaruan':log.by||'Tidak tercatat';
+}
+function lastUpdateLine(c){
+ const h=state.history.find(v=>v.cid===c.id);
+ if(!h)return 'Belum ada pembaruan';
+ return 'Terakhir diperbarui oleh '+esc(updateAuthor(h))+' · '+esc(h.savedAt||[h.date,h.time].filter(Boolean).join(' '))+(h.time||h.savedAt?' WIB':'');
+}
+function reportPosition(c,x){
+ const result=outcome(c);
+ const active=catalog.filter(t=>{const n=c.items[t.id]?.status;return n>0&&n<4});
+ const step=t=>stages[t.s]+' · '+t.name+' ('+statuses[c.items[t.id].status]+')';
+ if(x.status===3)return ['Tidak bisa lelang',x.reason].filter(Boolean).join(' · ');
+ if(x.status===2||result){
+   const post=active.filter(t=>t.s===5);
+   return post.length?post.map(step).join('; '):['Sudah lelang',result].filter(Boolean).join(' · ');
+ }
+ const pos=String(x.pos||'').trim();
+ if(pos){
+   const task=catalog.find(t=>t.name.toLowerCase()===pos.toLowerCase());
+   if(task&&active.includes(task))return step(task);
+   return task?stages[task.s]+' · '+task.name:pos;
+ }
+ if(active.length)return active.map(step).join('; ');
+ if(x.docs)return 'Pemberkasan · '+x.docs;
+ if(Object.keys(c.items).length){
+   const next=details(c).focus?.t;
+   return next?'Berikutnya: '+stages[next.s]+' · '+next.name:'Seluruh tahapan selesai';
+ }
+ return x.status===1?'Dalam proses · tahap belum dicatat':'Belum diproses';
+}
+function adminReport(snapshot){
+ const latest=new Map();
+ for(const h of snapshot.history)if(!latest.has(h.cid))latest.set(h.cid,h);
+ const rows=snapshot.cs.map(c=>{
+  const x=current(c),dual=openChoice(c);
+  const known=c.round>1||!!outcome(c)||c.past?.some(r=>!!outcome(r));
+  const ever=known||x.status===2?'Pernah lelang':x.status===4?'Perlu validasi WO / NPL':'Belum lelang';
+  const field=k=>{
+   if(!dual)return x[k]||'Belum tersedia';
+   const values=[...new Set(c.sources.map(s=>String(s[k]||'').trim()).filter(Boolean))];
+   return values.length>1?c.sources.map(s=>s.type+': '+s[k]).join(' / '):values[0]||'Belum tersedia'
+  };
+  const position=dual?[...new Set(c.sources.map(s=>reportPosition(c,s)))]:[reportPosition(c,x)];
+  const stage=position.length===1?position[0]:c.sources.map(s=>s.type+': '+reportPosition(c,s)).join(' / ');
+  return {cells:[c.name,c.unit,field('kecamatan'),field('pcr'),x.disputed?'Perlu validasi WO / NPL':x.os??'Belum tersedia',ever,stage,updateAuthor(latest.get(c.id))]};
+ });
+ return {name:'Monitoring Lelang',labels:['Nama Nasabah','Unit','Kecamatan','Nama PCR','OS Final / Saldo Nominatif (Rp)','Pernah atau Belum Lelang','Posisi Tahapan Lelang','Admin Terakhir'],widths:[34,14,26,30,32,28,56,32],amounts:[4],rows};
+}
+let exportingAdmin=false;
+async function pullAdmin(btn){
+ if(!token||!me.admin||exportingAdmin)return;
+ const sessionAtStart=token;
+ exportingAdmin=true;btn.disabled=true;const initial=btn.innerHTML;btn.textContent='Menyiapkan…';
+ try{
+  const before=state;
+  const result=await api('sync',{rev:before.rev,active:true});
+  if(token!==sessionAtStart||!state)return;
+  const latest=result.state||before;
+  const snapshot=state.rev>latest.rev?state:latest;
+  if(!snapshot.cs.length)throw Error('Tidak ada rekening untuk diunduh.');
+  validateAccounts(snapshot.cs);
+  const report=adminReport(snapshot);
+  const url=URL.createObjectURL(workbook(report)),link=document.createElement('a');
+  link.href=url;link.download='Monitoring-Lelang-Garut-'+nowDay()+'.xlsx';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  toast(countStr(report.rows.length)+' rekening cabang disiapkan dalam Excel.');
+ }catch(e){if(token)toast('Tarik data gagal. '+e.message,true)}
+ finally{exportingAdmin=false;btn.disabled=false;btn.innerHTML=initial}
+}
+
 function sheetReport(pairs){
  if(pairs){
   const rs=filterPairs(pairRows());
