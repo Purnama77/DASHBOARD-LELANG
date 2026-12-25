@@ -456,6 +456,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .portalReturn:focus-visible{outline:3px solid #ffa94d;outline-offset:2px}
 @media(max-width:640px){.portalTools{width:100%;justify-content:space-between;gap:6px}#publicBoard .portalReturn,#top .portalReturn{padding-inline:8px;font-size:13px}#top .acct{flex-wrap:wrap;row-gap:6px}}
 @media(max-width:370px){#publicBoard .portalTools .seg button{padding-inline:8px}}
+
+/* Garut Liquid Glass | dashboard surfaces only */
+@media screen{
+:root{--gg-sky:radial-gradient(ellipse at 93% 2%,#79c0ed66,transparent 34%),radial-gradient(ellipse at 4% 18%,#a9e4d550,transparent 28%),linear-gradient(165deg,#bfdcf7,#e4f2ff 54%,#f8fcff);--gg-pane:linear-gradient(132deg,#ffffff80,#edf8ff45 50%,#ffffff78);--gg-edge:inset 0 0 0 1px #174e8745,inset 2px 3px 1px #fff,inset -2px -3px 4px #467fb63d,inset 0 0 0 4px #ffffff40,0 2px 0 #174f852b,0 5px 12px #173a6517;--gg-light:inset 1px 2px 1px #fff,inset -1px -2px 3px #5689b83d,0 2px 5px #143c6b18;--gg-dark:inset 0 0 0 1px #174e87aa,inset 1px 2px 2px #ffffffbd,inset -2px -3px 3px #03235545,0 4px 12px #143c6b29}
+@media(prefers-reduced-transparency:reduce){:root{--gg-pane:#f5faff}}
+body,body #publicBoard{background:var(--gg-sky)}
+body #publicBoard .pbar,body #top{background:linear-gradient(120deg,#083d38f7,#0b6058f2);box-shadow:var(--gg-dark)}
+body :is(#publicBoard,#adminRings) .box,body .card:not(.chosen):not([aria-pressed=true]):not(:hover){background:var(--gg-pane);border-color:#174e87a6;border-radius:18px;box-shadow:var(--gg-edge)}
+body :is(#publicBoard,#adminRings) .strip .box:first-child,body .portCard[aria-pressed=true]{background:linear-gradient(125deg,#073f37f5,#0b6055e8);box-shadow:var(--gg-dark);color:white}
+body :is(#publicBoard,#adminRings) .seg,body .tabs{box-shadow:var(--gg-light);border-color:#235b9299}
+body #gate{background:linear-gradient(135deg,#fffffff7,#eaf6ffdf);box-shadow:var(--gg-edge);outline:1px solid #ffffffcf}
+body #lobby{background:radial-gradient(ellipse at top left,#38807b,transparent 68%),#092f2b}
+}
 </style>
 <section id="publicBoard">
 <div class="pbar"><div class="pg lineup"><div class="wordmark"><span class="sig" id="pubMark"></span><span>Monitoring Lelang<small>PNM Cabang Garut</small></span></div><div class="portalTools"><a class="portalReturn" href="https://script.google.com/macros/s/AKfycbx8RrhRuQdYw6srA_wKyRO0FtRT2hzQ9D8jVHWC-2zW8p2Wo8jyIR9oMg7dJTgKfYyieA/exec"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Menu Utama</a><div class="seg"><button aria-pressed="true" id="viewPublic">Umum</button><button id="viewAdmin">Admin</button></div></div></div></div>
